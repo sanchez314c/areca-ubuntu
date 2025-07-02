@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Areca RAID Manager
+GenericName=RAID Management
+Comment=Web-based management interface for Areca RAID controllers
+Exec=xdg-open http://127.0.0.1:81
+Icon=areca-raid
+TryExec=xdg-open
+Categories=System;Settings;HardwareSettings;
+Keywords=raid;areca;storage;disk;array;controller;
+Terminal=false
+StartupNotify=true
+StartupWMClass=areca-raid-manager

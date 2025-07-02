@@ -1,0 +1,69 @@
+# ===========================
+# Project Exclusions
+# ===========================
+
+# Archive & Legacy (local only)
+archive/
+legacy/
+
+# ===========================
+# Build Outputs
+# ===========================
+dist/
+build/
+out/
+*.tar.gz
+*.deb
+*.rpm
+
+# ===========================
+# Environment & Secrets
+# ===========================
+.env
+.env.local
+.env.*.local
+config.local
+
+# ===========================
+# OS Metadata
+# ===========================
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# ===========================
+# Editor & IDE
+# ===========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-*
+
+# ===========================
+# Logs & Temp
+# ===========================
+*.log
+*.tmp
+*.bak
+tmp/
+temp/
+
+# ===========================
+# Testing & Coverage
+# ===========================
+coverage/
+*.test
+
+# ===========================
+# Cache
+# ===========================
+.cache/
+.serena/cache/
+
+# ===========================
+# Backup Files
+# ===========================
+*.backup.*

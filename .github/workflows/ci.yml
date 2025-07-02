@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validation:
+    name: Validate Shell Scripts
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+      
+      - name: Install ShellCheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
+      
+      - name: Lint shell scripts
+        run: |
+          echo "=== Linting Shell Scripts ==="
+          find . -name "*.sh" -not -path "./archive/*" -not -path "./.git/*" | while read file; do
+            echo "Checking: $file"
+            shellcheck -x "$file" || exit 1
+          done
+          echo "✓ All shell scripts passed linting"
+
+  structure-check:
+    name: Validate Repository Structure
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+      
+      - name: Check required directories
+        run: |
+          echo "=== Checking Required Directories ==="
+          required_dirs=("src" "scripts" "docs" "config" "assets")
+          
+          for dir in "${required_dirs[@]}"; do
+            if [ ! -d "$dir" ]; then
+              echo "ERROR: Required directory '$dir' not found"
+              exit 1
+            fi
+            echo "✓ $dir exists"
+          done
+          
+          echo "✓ All required directories present"
+
+      - name: Check required files
+        run: |
+          echo "=== Checking Required Files ==="
+          required_files=("README.md" "LICENSE" ".gitignore")
+          
+          for file in "${required_files[@]}"; do
+            if [ ! -f "$file" ]; then
+              echo "ERROR: Required file '$file' not found"
+              exit 1
+            fi
+            echo "✓ $file exists"
+          done
+          
+          echo "✓ All required files present"
+
+      - name: Check documentation
+        run: |
+          echo "=== Checking Documentation ==="
+          doc_files=(
+            "docs/README.md"
+            "docs/API.md"
+            "docs/ARCHITECTURE.md"
+            "docs/INSTALLATION.md"
+            "docs/TROUBLESHOOTING.md"
+            "docs/FAQ.md"
+          )
+          
+          for file in "${doc_files[@]}"; do
+            if [ ! -f "$file" ]; then
+              echo "WARNING: Documentation file '$file' not found"
+            fi
+          done
+          
+          echo "✓ Documentation check complete"
+
+  build-check:
+    name: Build Validation
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+      
+      - name: Test build script
+        run: |
+          echo "=== Testing Build Script ==="
+          chmod +x scripts/build.sh
+          ./scripts/build.sh
+          
+          if [ -f areca-ubuntu-*.tar.gz ]; then
+            echo "✓ Build script created release archive"
+            ls -lh areca-ubuntu-*.tar.gz
+          else
+            echo "ERROR: Build script did not create archive"
+            exit 1
+          fi
